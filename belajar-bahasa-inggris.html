@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BELAJAR BAHASA INGGRIS UNTUK ANAK - Zainal Abidin, S.Pd</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #FEF9D7 0%, #FFF7E6 50%, #FFEFE8 100%);
+      min-height: 100vh;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* 3D Playful Button Style */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .btn-3d:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) !important;
+    }
+
+    /* Gradient Text */
+    .text-rainbow {
+      background: linear-gradient(90deg, #0284C7 0%, #4F46E5 45%, #DB2777 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Floating Background Ornaments */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float-delay {
+      animation: floatSlow 6.5s ease-in-out 1.5s infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.3s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38BDF8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0284C7;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen relative">
+
+  <!-- Decorative Floating Background Icons -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-75">
+    <div class="absolute top-24 right-8 text-4xl animate-float">⭐</div>
+    <div class="absolute bottom-28 left-8 text-4xl animate-float-delay">🎈</div>
+    <div class="absolute bottom-24 right-10 text-4xl animate-float">🌈</div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toastInner" class="px-6 py-3 rounded-2xl font-extrabold text-white shadow-xl flex items-center gap-2 text-sm sm:text-base border-2 border-white/40 animate-pop">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-sky-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand Left -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 p-0.5 shadow-md flex-shrink-0">
+          <div class="w-full h-full bg-white rounded-[14px] flex flex-col items-center justify-center leading-none overflow-hidden">
+            <img id="headerBrandPhoto" src="" alt="Logo Pengembang" class="hidden w-full h-full object-cover" />
+            <div id="headerBrandFallback" class="flex flex-col items-center justify-center leading-none">
+              <span class="text-2xl">👨‍🏫</span>
+              <span class="text-[7px] font-black text-blue-700 tracking-tighter">ZAINAL</span>
+            </div>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-sky-700 text-sm sm:text-lg tracking-wide">
+            BELAJAR BAHASA INGGRIS UNTUK ANAK
+          </div>
+          <div class="text-xs font-bold text-amber-600">
+            Aplikasi ini dirancang oleh:
+            <button onclick="openProfileModal()" class="underline hover:text-amber-700 font-extrabold cursor-pointer">
+              Zainal Abidin, S.Pd
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons Right -->
+      <div class="flex items-center gap-2">
+        <button onclick="openVoiceModal()" title="Pengaturan Suara Natural"
+          class="btn-3d w-11 h-11 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 text-white shadow-[0_4px_0_#1D4ED8] flex items-center justify-center text-xl border-2 border-white">
+          🎙️
+        </button>
+        <button id="btnSoundToggle" onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+          class="btn-3d w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-400 to-amber-500 text-white shadow-[0_4px_0_#D97706] flex items-center justify-center text-xl border-2 border-white">
+          🔊
+        </button>
+        <button onclick="openProfileModal()" title="Profil Pengembang"
+          class="btn-3d w-11 h-11 rounded-2xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white shadow-[0_4px_0_#0F766E] flex items-center justify-center text-xl border-2 border-white">
+          🧑‍🏫
+        </button>
+        <button id="btnLogout" onclick="logoutUser()" title="Keluar"
+          class="btn-3d hidden w-11 h-11 rounded-2xl bg-gradient-to-b from-pink-500 to-rose-600 text-white shadow-[0_4px_0_#BE123C] flex items-center justify-center text-xl border-2 border-white">
+          🚪
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================== VIEW 1: LOGIN / WELCOME ===================== -->
+    <section id="viewLogin" class="max-w-3xl mx-auto">
+      <div class="bg-white rounded-[2rem] border-2 border-sky-300 shadow-xl p-6 sm:p-10 text-center animate-pop">
+        <!-- Cute Rainbow + Owl + ABC SVG Illustration -->
+        <div class="flex justify-center mb-4">
+          <svg viewBox="0 0 360 155" class="w-72 sm:w-80 h-auto drop-shadow-sm">
+            <!-- Rainbow Arcs -->
+            <path d="M 55 135 A 125 125 0 0 1 305 135" fill="none" stroke="#FDA4AF" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 70 135 A 110 110 0 0 1 290 135" fill="none" stroke="#FDE047" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 85 135 A 95 95 0 0 1 275 135" fill="none" stroke="#86EFAC" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 100 135 A 80 80 0 0 1 260 135" fill="none" stroke="#7DD3FC" stroke-width="11" stroke-linecap="round"/>
+            <!-- Sun -->
+            <circle cx="62" cy="48" r="22" fill="#FACC15" stroke="#F59E0B" stroke-width="3"/>
+            <circle cx="55" cy="44" r="2.5" fill="#78350F"/>
+            <circle cx="69" cy="44" r="2.5" fill="#78350F"/>
+            <path d="M 54 53 Q 62 60 70 53" fill="none" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- ABC Blocks -->
+            <g transform="translate(102, 22) rotate(-10)">
+              <rect width="38" height="38" rx="9" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="19" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-weight="700" font-size="22">A</text>
+            </g>
+            <g transform="translate(161, 14)">
+              <rect width="38" height="38" rx="9" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="19" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-weight="700" font-size="22">B</text>
+            </g>
+            <g transform="translate(220, 22) rotate(10)">
+              <rect width="38" height="38" rx="9" fill="#22C55E" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="19" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-weight="700" font-size="22">C</text>
+            </g>
+            <!-- Cute Purple Owl -->
+            <ellipse cx="180" cy="98" rx="22" ry="23" fill="#8B5CF6"/>
+            <circle cx="171" cy="94" r="7" fill="#FFFFFF"/>
+            <circle cx="189" cy="94" r="7" fill="#FFFFFF"/>
+            <circle cx="171" cy="94" r="3" fill="#1E293B"/>
+            <circle cx="189" cy="94" r="3" fill="#1E293B"/>
+            <polygon points="180,99 175,105 185,105" fill="#F59E0B"/>
+            <!-- Graduation Cap -->
+            <polygon points="180,66 158,75 180,83 202,75" fill="#1E293B"/>
+            <rect x="169" y="77" width="22" height="5" fill="#334155"/>
+            <!-- Open Book -->
+            <path d="M 115 142 Q 148 122 180 138 Q 212 122 245 142 L 236 116 Q 208 104 180 120 Q 152 104 124 116 Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="180" y1="120" x2="180" y2="138" stroke="#0284C7" stroke-width="3"/>
+            <!-- Sparkles -->
+            <text x="290" y="52" font-size="20">✨</text>
+            <text x="305" y="102" font-size="18">🚀</text>
+          </svg>
+        </div>
+
+        <!-- Age Range Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs sm:text-sm font-extrabold mb-3">
+          ✨ UNTUK ANAK USIA 3 – 12 TAHUN (PAUD &amp; SD) ✨
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-rainbow tracking-wide mb-3 leading-tight">
+          BELAJAR BAHASA INGGRIS UNTUK ANAK
+        </h1>
+
+        <!-- Developer Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-slate-700 text-xs sm:text-sm font-bold mb-7">
+          <span>🧑‍🏫 Pengembang: <strong class="text-blue-700 underline cursor-pointer" onclick="openProfileModal()">Zainal Abidin, S.Pd</strong></span>
+          <button onclick="openProfileModal()" class="px-2.5 py-0.5 rounded-full bg-sky-200 hover:bg-sky-300 text-sky-900 text-xs font-extrabold transition">
+            Lihat Profil
+          </button>
+        </div>
+
+        <!-- Step 1: Avatar Selection -->
+        <div class="mb-7">
+          <p class="font-extrabold text-slate-800 text-base sm:text-lg mb-3">
+            1. Pilih Karakter Avatar Kamu 👇
+          </p>
+          <div id="avatarGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 max-w-2xl mx-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Step 2: Name Input -->
+        <div class="mb-7 max-w-md mx-auto">
+          <label for="inputName" class="block font-extrabold text-slate-800 text-base sm:text-lg mb-3">
+            2. Tulis Nama Panggilan Kamu ✏️
+          </label>
+          <input id="inputName" type="text" maxlength="25" placeholder="Contoh: Aisyah atau Budi..."
+            class="w-full px-5 py-3.5 text-center text-lg font-extrabold text-slate-800 bg-sky-50/70 border-2 border-sky-300 rounded-2xl focus:outline-none focus:ring-4 focus:ring-sky-200 focus:border-sky-500 transition placeholder:text-slate-400"
+            onkeydown="if(event.key==='Enter') handleLogin()" />
+        </div>
+
+        <!-- Submit Button -->
+        <button onclick="handleLogin()"
+          class="btn-3d inline-flex items-center justify-center gap-2 px-8 sm:px-12 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-500 to-sky-500 text-white font-display font-bold text-lg sm:text-xl tracking-wide shadow-[0_6px_0_#0284C7] border-2 border-white">
+          🚀 MASUK &amp; MULAI BELAJAR!
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 2: DASHBOARD ===================== -->
+    <section id="viewDashboard" class="hidden space-y-6">
+      <!-- Greeting & Overall Progress Card -->
+      <div class="bg-white rounded-[2rem] border-2 border-amber-300 shadow-lg p-5 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-5">
+        <div class="flex items-center gap-4 w-full lg:w-auto">
+          <div id="dashAvatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-200 to-amber-400 border-4 border-white shadow-md flex items-center justify-center text-4xl sm:text-5xl flex-shrink-0">
+            🦁
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold mb-1">
+              🌟 Semangat Belajar!
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 leading-tight">
+              Halo, <span id="dashUserName" class="text-indigo-600">Sahabat</span>! 👋
+            </h2>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <span id="liveDate" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-extrabold">
+                📅 Selasa, 08 Desember 2026
+              </span>
+              <span id="liveClock" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-pink-50 border border-pink-200 text-pink-700 text-xs font-extrabold">
+                ⏰ 14:00:00
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Progress Box -->
+        <div class="w-full lg:w-80 bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-2">
+            <span>Progres Belajar Keseluruhan</span>
+            <span id="overallPercent" class="text-indigo-600">0%</span>
+          </div>
+          <div class="w-full h-3.5 bg-white rounded-full border border-sky-200 overflow-hidden mb-3">
+            <div id="overallBar" class="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-pink-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600">Koleksi Bintang Kamu:</span>
+            <span id="starBadge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 font-extrabold text-xs shadow-sm">
+              ⭐ 0 Bintang
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Filter Menu Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="tabAll" onclick="setDashboardFilter('all')"
+          class="btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-2 transition">
+          🌈 Semua Menu (11)
+        </button>
+        <button id="tabMain" onclick="setDashboardFilter('main')"
+          class="btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-2 transition">
+          📚 6 Materi Utama
+        </button>
+        <button id="tabAge" onclick="setDashboardFilter('age')"
+          class="btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-2 transition">
+          🏆 5 Level Usia (3–12 Thn)
+        </button>
+      </div>
+
+      <!-- Modules Grid -->
+      <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 3: MODULE LEARNING & GAME ===================== -->
+    <section id="viewModule" class="hidden space-y-5">
+      <!-- Module Header Card -->
+      <div class="bg-white rounded-[2rem] border-2 border-sky-300 shadow-lg p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <button onclick="backToDashboard()"
+            class="btn-3d px-4 py-2.5 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 text-white font-display font-bold text-sm shadow-[0_4px_0_#C2410C] border-2 border-white flex items-center gap-1.5">
+            ⬅️ Kembali
+          </button>
+          <div>
+            <span id="modBadge" class="inline-block px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-black uppercase tracking-wider mb-1">
+              MATERI 1 • DASAR
+            </span>
+            <h2 id="modTitle" class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
+              Alphabet Adventure (Huruf A–Z)
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 bg-sky-50 border border-sky-200 rounded-2xl px-4 py-2 self-end sm:self-auto">
+          <div class="text-right">
+            <div class="text-[11px] font-bold text-slate-500">Progres Item Ini</div>
+            <div id="modProgressText" class="font-display font-bold text-lg text-sky-700 leading-none">0%</div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center text-xl shadow-sm">
+            ⭐
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-Category Filter Pills -->
+      <div id="subGroupBar" class="flex flex-wrap items-center gap-2">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- 5 Interactive Mode Tabs -->
+      <div class="bg-white/90 rounded-2xl p-2 border border-sky-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <button onclick="setModuleMode('learn')" id="modeBtn_learn" class="mode-tab flex-1 min-w-[140px] py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition">
+          📖 1. Belajar &amp; Objek
+        </button>
+        <button onclick="setModuleMode('spot')" id="modeBtn_spot" class="mode-tab flex-1 min-w-[140px] py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition">
+          👆 2. Spot &amp; Pilih
+        </button>
+        <button onclick="setModuleMode('match')" id="modeBtn_match" class="mode-tab flex-1 min-w-[140px] py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition">
+          🧲 3. Geser &amp; Cocok
+        </button>
+        <button onclick="setModuleMode('build')" id="modeBtn_build" class="mode-tab flex-1 min-w-[140px] py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition">
+          🧩 4. Susun &amp; Tulis
+        </button>
+        <button onclick="setModuleMode('speak')" id="modeBtn_speak" class="mode-tab flex-1 min-w-[140px] py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition">
+          🎤 5. Bicara &amp; AI Chat
+        </button>
+      </div>
+
+      <!-- Dynamic Workspace for the Selected Mode -->
+      <div id="moduleWorkspace" class="min-h-[380px]">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 border-t-4 border-amber-400 text-center py-4 px-4 relative z-10 mt-8">
+    <p class="font-display font-bold text-amber-400 text-sm sm:text-base">
+      Ide dan konsep oleh: Zainal Abidin, S.Pd @ 2026
+    </p>
+    <p class="text-slate-400 text-xs font-semibold mt-0.5">
+      Media Edukasi Interaktif Bahasa Inggris Anak Indonesia
+    </p>
+  </footer>
+
+  <!-- ===================== NATURAL VOICE SETTINGS MODAL ===================== -->
+  <div id="voiceModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2rem] border-4 border-sky-400 max-w-lg w-full overflow-hidden flex flex-col shadow-2xl animate-pop">
+      <div class="bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2 font-display font-bold text-lg">
+          <span class="text-2xl">🎙️</span> Pengaturan Suara Natural
+        </div>
+        <button onclick="closeVoiceModal()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center font-black text-lg transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-800">
+          ✨ Aplikasi otomatis memilih suara <strong>Neural / Natural / Google</strong> terbaik yang tersedia di perangkat Anda agar pelafalan terdengar alami dan jelas bagi anak.
+        </div>
+
+        <!-- English Voice Picker -->
+        <div>
+          <label for="selectVoiceEn" class="block text-xs font-black text-slate-600 uppercase mb-1.5">
+            🇺🇸 Suara Bahasa Inggris (English)
+          </label>
+          <div class="flex gap-2">
+            <select id="selectVoiceEn" onchange="onVoicePreferenceChange('en', this.value)"
+              class="flex-1 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-400">
+            </select>
+            <button onclick="testNaturalVoice('en-US')"
+              class="btn-3d px-3.5 py-2 rounded-xl bg-sky-500 text-white font-extrabold text-xs shadow-[0_3px_0_#0369A1]">
+              🔊 Tes
+            </button>
+          </div>
+        </div>
+
+        <!-- Indonesian Voice Picker -->
+        <div>
+          <label for="selectVoiceId" class="block text-xs font-black text-slate-600 uppercase mb-1.5">
+            🇮🇩 Suara Penjelasan (Bahasa Indonesia)
+          </label>
+          <div class="flex gap-2">
+            <select id="selectVoiceId" onchange="onVoicePreferenceChange('id', this.value)"
+              class="flex-1 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-400">
+            </select>
+            <button onclick="testNaturalVoice('id-ID')"
+              class="btn-3d px-3.5 py-2 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs shadow-[0_3px_0_#D97706]">
+              🔊 Tes
+            </button>
+          </div>
+        </div>
+
+        <!-- Speed Control -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-black text-slate-600 uppercase mb-1.5">
+            <span>🐢 Kecepatan Bacaan</span>
+            <span id="voiceRateLabel" class="text-sky-600">0.90x (Natural Anak)</span>
+          </div>
+          <input id="rangeVoiceRate" type="range" min="0.7" max="1.15" step="0.05" value="0.9"
+            oninput="onVoiceRateChange(this.value)"
+            class="w-full accent-sky-500 cursor-pointer" />
+          <div class="flex justify-between text-[11px] font-bold text-slate-400 mt-1">
+            <span>Pelan (PAUD)</span>
+            <span>Natural</span>
+            <span>Cepat</span>
+          </div>
+        </div>
+
+        <div class="text-center pt-2">
+          <button onclick="closeVoiceModal()"
+            class="btn-3d px-8 py-2.5 rounded-2xl bg-gradient-to-b from-sky-500 to-blue-600 text-white font-display font-bold shadow-[0_4px_0_#1D4ED8] border-2 border-white">
+            Simpan &amp; Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DEVELOPER PROFILE MODAL ===================== -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2rem] border-4 border-emerald-400 max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-pop">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5 font-display font-bold text-lg sm:text-xl">
+          <span class="text-2xl">🧑‍🏫</span> Profil Pengembang Aplikasi
+        </div>
+        <button onclick="closeProfileModal()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center font-black text-lg transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- Hero Profile Card -->
+        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-3xl p-6 text-center">
+          <div class="w-52 h-60 sm:w-60 sm:h-64 mx-auto rounded-3xl bg-white border-4 border-emerald-200 shadow-md overflow-hidden flex items-center justify-center mb-4 p-2">
+            <img id="devProfilePhoto" src="" alt="Foto Profil Zainal Abidin, S.Pd"
+              class="hidden w-full h-full object-contain rounded-2xl" />
+            <div id="devProfileFallback" class="flex flex-col items-center justify-center text-center px-3">
+              <span class="text-6xl mb-2">👨‍🏫</span>
+              <span class="text-[11px] font-bold text-slate-400">Tempel link foto profil di variabel DEVELOPER_PHOTO_URL</span>
+            </div>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-slate-800">Zainal Abidin, S.Pd</h3>
+          <span class="inline-block mt-1.5 px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold">
+            Guru Kimia &amp; Creator Pendidikan • SMAN Unggul Pidie Jaya
+          </span>
+        </div>
+
+        <!-- Bio Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
+            <div class="text-[11px] font-black text-slate-400 uppercase tracking-wider">Nama Lengkap</div>
+            <div class="font-extrabold text-slate-800 text-sm mt-0.5">Zainal Abidin, S.Pd</div>
+          </div>
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
+            <div class="text-[11px] font-black text-slate-400 uppercase tracking-wider">Tempat Tugas</div>
+            <div class="font-extrabold text-slate-800 text-sm mt-0.5">SMAN Unggul Pidie Jaya</div>
+          </div>
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 sm:col-span-2">
+            <div class="text-[11px] font-black text-slate-400 uppercase tracking-wider">Pendidikan Terakhir</div>
+            <div class="font-extrabold text-slate-800 text-sm mt-0.5">Unsyiah, FKIP Kimia, S1-Pendidikan Kimia</div>
+          </div>
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 sm:col-span-2">
+            <div class="text-[11px] font-black text-slate-400 uppercase tracking-wider">Jabatan</div>
+            <ul class="list-disc list-inside font-extrabold text-slate-800 text-sm mt-0.5">
+              <li>Guru Kimia</li>
+              <li>Operator Sekolah</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Contacts -->
+        <div>
+          <div class="font-extrabold text-slate-800 text-sm mb-3">📱 Kontak &amp; Karya Pendidikan:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <a href="https://wa.me/6282168321603" target="_blank" class="flex items-center gap-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
+              <span class="text-xl">💬</span>
+              <div>
+                <div class="text-[11px] font-bold text-emerald-700">WhatsApp</div>
+                <div class="font-extrabold text-emerald-900">0821 6832 1603</div>
+              </div>
+            </a>
+            <a href="mailto:zainalabidin12@guru.sma.belajar.id" class="flex items-center gap-3 p-3 rounded-2xl bg-sky-50 border border-sky-200 hover:bg-sky-100 transition">
+              <span class="text-xl">✉️</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-sky-700">Email Belajar.id</div>
+                <div class="font-extrabold text-sky-900 truncate">zainalabidin12@guru.sma.belajar.id</div>
+              </div>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbwLLkoq1LThtf4zrpqM3APfm_aEb7nEGLbBiuwOPQgQZt2eflcs3C4qNWraxAraUQkA9Q/exec" target="_blank" class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
+              <span class="text-xl">🚀</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-amber-700">Aplikasi Pendidikan</div>
+                <div class="font-extrabold text-amber-900 truncate">https://zainaledu-game-interaktif.blogspot.com/</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/@siswaunggul-o9w" target="_blank" class="flex items-center gap-3 p-3 rounded-2xl bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
+              <span class="text-xl">▶️</span>
+              <div>
+                <div class="text-[11px] font-bold text-rose-700">YouTube Channel</div>
+                <div class="font-extrabold text-rose-900">@siswaunggul-o9w</div>
+              </div>
+            </a>
+            <a href="https://aplikasipendidikan-pro.blogspot.com/" target="_blank" class="flex items-center gap-3 p-3 rounded-2xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition">
+              <span class="text-xl">🌐</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-indigo-700">Website Resmi</div>
+                <div class="font-extrabold text-indigo-900 truncate">https://aplikasipendidikan-pro.blogspot.com/</div>
+              </div>
+            </a>
+            <a href="https://facebook.com/zainal.abidin.51105" target="_blank" class="flex items-center gap-3 p-3 rounded-2xl bg-blue-50 border border-blue-200 hover:bg-blue-100 transition">
+              <span class="text-xl">📘</span>
+              <div>
+                <div class="text-[11px] font-bold text-blue-700">Facebook</div>
+                <div class="font-extrabold text-blue-900">Zainal Abidin</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="text-center pt-2">
+          <button onclick="closeProfileModal()"
+            class="btn-3d px-8 py-3 rounded-2xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white font-display font-bold shadow-[0_4px_0_#0F766E] border-2 border-white">
+            Tutup Profil
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    /* =========================================================================
+       0. KONFIGURASI LINK FOTO PROFIL PENGEMBANG
+       Ganti teks di dalam tanda kutip dengan link langsung (direct URL) foto Anda.
+       Contoh: 'https://i.ibb.co/xxxxx/foto-zainal.png'
+       ========================================================================= */
+    const DEVELOPER_PHOTO_URL = 'https://lh3.googleusercontent.com/d/1Tdg14mcPsiHvgiR7Zve9CjBHhfczrjtt';
+    const HEADER_LOGO_URL = 'https://lh3.googleusercontent.com/d/1xJc-LiTJQa32kQOWw4tiNwWmhJ8VsyWr';
+
+    /* =========================================================================
+       1. DATA & CURRICULUM (6 MATERI UTAMA + 5 LEVEL USIA = 11 MODUL LENGKAP)
+       ========================================================================= */
+    const AVATARS = [
+      { id: 'lion', name: 'Singa', emoji: '🦁' },
+      { id: 'rabbit', name: 'Kelinci', emoji: '🐰' },
+      { id: 'panda', name: 'Panda', emoji: '🐼' },
+      { id: 'astronaut', name: 'Astronot', emoji: '🧑‍🚀' },
+      { id: 'princess', name: 'Putri', emoji: '👸' },
+      { id: 'dino', name: 'Dino', emoji: '🦖' },
+      { id: 'cat', name: 'Kucing', emoji: '🐱' },
+      { id: 'robot', name: 'Robot', emoji: '🤖' }
+    ];
+
+    const MODULES = [
+      // --- 6 MATERI UTAMA ---
+      {
+        id: 'm1_alphabet',
+        category: 'main',
+        badge: 'Materi 1 • Dasar',
+        title: 'Alphabet Adventure (Huruf A–Z)',
+        desc: 'Huruf kapital & kecil, bunyi phonics, mencocokkan gambar, huruf hilang, & menulis garis.',
+        icon: '🔤',
+        theme: { border: 'border-pink-300', iconBg: 'from-pink-400 to-rose-500', btn: 'from-pink-400 to-rose-500', btnShadow: '#BE123C' },
+        groups: [
+          {
+            name: 'Huruf A – I (Phonics)',
+            items: [
+              { en: 'A a', word: 'Apple', phonetic: '/æ/ - Apel', id: 'Apel Merah', emoji: '🍎', tag: 'Buah', speak: 'A is for Apple' },
+              { en: 'B b', word: 'Ball', phonetic: '/b/ - Bol', id: 'Bola Warna', emoji: '⚽', tag: 'Mainan', speak: 'B is for Ball' },
+              { en: 'C c', word: 'Cat', phonetic: '/k/ - Kæt', id: 'Kucing Lucu', emoji: '🐱', tag: 'Hewan', speak: 'C is for Cat' },
+              { en: 'D d', word: 'Duck', phonetic: '/d/ - Dʌk', id: 'Bebek Kuning', emoji: '🦆', tag: 'Hewan', speak: 'D is for Duck' },
+              { en: 'E e', word: 'Elephant', phonetic: '/ɛ/ - Elifənt', id: 'Gajah Besar', emoji: '🐘', tag: 'Hewan', speak: 'E is for Elephant' },
+              { en: 'F f', word: 'Fish', phonetic: '/f/ - Fisy', id: 'Ikan Berenang', emoji: '🐠', tag: 'Hewan', speak: 'F is for Fish' },
+              { en: 'G g', word: 'Grape', phonetic: '/g/ - Greip', id: 'Anggur Ungu', emoji: '🍇', tag: 'Buah', speak: 'G is for Grape' },
+              { en: 'H h', word: 'House', phonetic: '/h/ - Haus', id: 'Rumah Indah', emoji: '🏠', tag: 'Benda', speak: 'H is for House' },
+              { en: 'I i', word: 'Ice Cream', phonetic: '/aɪ/ - Ais Krim', id: 'Es Krim Manis', emoji: '🍦', tag: 'Makanan', speak: 'I is for Ice Cream' }
+            ]
+          },
+          {
+            name: 'Huruf J – R (Phonics)',
+            items: [
+              { en: 'J j', word: 'Juice', phonetic: '/dʒ/ - Jus', id: 'Jus Segar', emoji: '🧃', tag: 'Minuman', speak: 'J is for Juice' },
+              { en: 'K k', word: 'Kite', phonetic: '/k/ - Kait', id: 'Layang-Layang', emoji: '🪁', tag: 'Mainan', speak: 'K is for Kite' },
+              { en: 'L l', word: 'Lion', phonetic: '/l/ - Laiən', id: 'Singa Pemberani', emoji: '🦁', tag: 'Hewan', speak: 'L is for Lion' },
+              { en: 'M m', word: 'Monkey', phonetic: '/m/ - Mangki', id: 'Monyet Ceria', emoji: '🐵', tag: 'Hewan', speak: 'M is for Monkey' },
+              { en: 'N n', word: 'Nest', phonetic: '/n/ - Nest', id: 'Sarang Burung', emoji: '🪺', tag: 'Alam', speak: 'N is for Nest' },
+              { en: 'O o', word: 'Orange', phonetic: '/ɒ/ - Orinj', id: 'Jeruk Manis', emoji: '🍊', tag: 'Buah', speak: 'O is for Orange' },
+              { en: 'P p', word: 'Panda', phonetic: '/p/ - Panda', id: 'Panda Gemas', emoji: '🐼', tag: 'Hewan', speak: 'P is for Panda' },
+              { en: 'Q q', word: 'Queen', phonetic: '/kw/ - Kwin', id: 'Ratu Bijak', emoji: '👸', tag: 'Tokoh', speak: 'Q is for Queen' },
+              { en: 'R r', word: 'Rainbow', phonetic: '/r/ - Reinbou', id: 'Pelangi Indah', emoji: '🌈', tag: 'Alam', speak: 'R is for Rainbow' }
+            ]
+          },
+          {
+            name: 'Huruf S – Z (Phonics)',
+            items: [
+              { en: 'S s', word: 'Sun', phonetic: '/s/ - San', id: 'Matahari Cerah', emoji: '☀️', tag: 'Alam', speak: 'S is for Sun' },
+              { en: 'T t', word: 'Tiger', phonetic: '/t/ - Taigər', id: 'Harimau Hebat', emoji: '🐯', tag: 'Hewan', speak: 'T is for Tiger' },
+              { en: 'U u', word: 'Umbrella', phonetic: '/ʌ/ - Ambrela', id: 'Payung Hujan', emoji: '☂️', tag: 'Benda', speak: 'U is for Umbrella' },
+              { en: 'V v', word: 'Violin', phonetic: '/v/ - Vaiəlin', id: 'Biola Merdu', emoji: '🎻', tag: 'Musik', speak: 'V is for Violin' },
+              { en: 'W w', word: 'Whale', phonetic: '/w/ - Weil', id: 'Ikan Paus', emoji: '🐳', tag: 'Hewan', speak: 'W is for Whale' },
+              { en: 'X x', word: 'Xylophone', phonetic: '/z/ - Zailəfoun', id: 'Xilofon Musik', emoji: '🎵', tag: 'Musik', speak: 'X is for Xylophone' },
+              { en: 'Y y', word: 'Yacht', phonetic: '/j/ - Yot', id: 'Kapal Layar', emoji: '⛵', tag: 'Kendaraan', speak: 'Y is for Yacht' },
+              { en: 'Z z', word: 'Zebra', phonetic: '/z/ - Zibra', id: 'Zebra Belang', emoji: '🦓', tag: 'Hewan', speak: 'Z is for Zebra' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm2_vocab',
+        category: 'main',
+        badge: 'Materi 2 • Kosakata',
+        title: 'Vocabulary Explorer (Kosakata)',
+        desc: 'Hewan, buah & sayur, warna & bentuk, angka, tubuh, keluarga, rumah, kendaraan, profesi, makanan.',
+        icon: '🦁',
+        theme: { border: 'border-amber-300', iconBg: 'from-amber-400 to-orange-500', btn: 'from-amber-400 to-orange-500', btnShadow: '#C2410C' },
+        groups: [
+          {
+            name: 'Hewan (Animals)',
+            items: [
+              { en: 'Rabbit', word: 'Rabbit', phonetic: '/ˈræb.ɪt/', id: 'Kelinci', emoji: '🐰', tag: 'Hewan', speak: 'Rabbit' },
+              { en: 'Bird', word: 'Bird', phonetic: '/bɜːrd/', id: 'Burung', emoji: '🐦', tag: 'Hewan', speak: 'Bird' },
+              { en: 'Cow', word: 'Cow', phonetic: '/kaʊ/', id: 'Sapi', emoji: '🐮', tag: 'Hewan', speak: 'Cow' },
+              { en: 'Butterfly', word: 'Butterfly', phonetic: '/ˈbʌt.ər.flaɪ/', id: 'Kupu-Kupu', emoji: '🦋', tag: 'Hewan', speak: 'Butterfly' },
+              { en: 'Turtle', word: 'Turtle', phonetic: '/ˈtɜːr.təl/', id: 'Kura-Kura', emoji: '🐢', tag: 'Hewan', speak: 'Turtle' },
+              { en: 'Frog', word: 'Frog', phonetic: '/frɒɡ/', id: 'Katak', emoji: '🐸', tag: 'Hewan', speak: 'Frog' }
+            ]
+          },
+          {
+            name: 'Buah & Sayur',
+            items: [
+              { en: 'Banana', word: 'Banana', phonetic: '/bəˈnɑː.nə/', id: 'Pisang', emoji: '🍌', tag: 'Buah', speak: 'Banana' },
+              { en: 'Watermelon', word: 'Watermelon', phonetic: '/ˈwɔː.tər.mel.ən/', id: 'Semangka', emoji: '🍉', tag: 'Buah', speak: 'Watermelon' },
+              { en: 'Strawberry', word: 'Strawberry', phonetic: '/ˈstrɔː.bər.i/', id: 'Stroberi', emoji: '🍓', tag: 'Buah', speak: 'Strawberry' },
+              { en: 'Carrot', word: 'Carrot', phonetic: '/ˈkær.ət/', id: 'Wortel', emoji: '🥕', tag: 'Sayur', speak: 'Carrot' },
+              { en: 'Broccoli', word: 'Broccoli', phonetic: '/ˈbrɒk.əl.i/', id: 'Brokoli', emoji: '🥦', tag: 'Sayur', speak: 'Broccoli' },
+              { en: 'Corn', word: 'Corn', phonetic: '/kɔːrn/', id: 'Jagung', emoji: '🌽', tag: 'Sayur', speak: 'Corn' }
+            ]
+          },
+          {
+            name: 'Warna & Kendaraan',
+            items: [
+              { en: 'Red', word: 'Red', phonetic: '/red/', id: 'Merah', emoji: '🔴', tag: 'Warna', speak: 'Red' },
+              { en: 'Blue', word: 'Blue', phonetic: '/bluː/', id: 'Biru', emoji: '🔵', tag: 'Warna', speak: 'Blue' },
+              { en: 'Yellow', word: 'Yellow', phonetic: '/ˈjel.oʊ/', id: 'Kuning', emoji: '🟡', tag: 'Warna', speak: 'Yellow' },
+              { en: 'Car', word: 'Car', phonetic: '/kɑːr/', id: 'Mobil', emoji: '🚗', tag: 'Kendaraan', speak: 'Car' },
+              { en: 'Train', word: 'Train', phonetic: '/treɪn/', id: 'Kereta Api', emoji: '🚂', tag: 'Kendaraan', speak: 'Train' },
+              { en: 'Airplane', word: 'Airplane', phonetic: '/ˈer.pleɪn/', id: 'Pesawat', emoji: '✈️', tag: 'Kendaraan', speak: 'Airplane' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm3_wordbuilder',
+        category: 'main',
+        badge: 'Materi 3 • Ejaan Kata',
+        title: 'Word Builder (Menyusun Kata)',
+        desc: 'Menyusun huruf jadi kata, melengkapi huruf hilang, acak huruf, ejaan benar, & dengar suara.',
+        icon: '🧱',
+        theme: { border: 'border-emerald-300', iconBg: 'from-emerald-400 to-teal-500', btn: 'from-emerald-400 to-teal-500', btnShadow: '#0F766E' },
+        groups: [
+          {
+            name: 'Kata 3–4 Huruf',
+            items: [
+              { en: 'SUN', word: 'SUN', phonetic: '/sʌn/', id: 'Matahari', emoji: '☀️', tag: '3 Huruf', speak: 'Sun' },
+              { en: 'BOOK', word: 'BOOK', phonetic: '/bʊk/', id: 'Buku', emoji: '📘', tag: '4 Huruf', speak: 'Book' },
+              { en: 'STAR', word: 'STAR', phonetic: '/stɑːr/', id: 'Bintang', emoji: '⭐', tag: '4 Huruf', speak: 'Star' },
+              { en: 'CAKE', word: 'CAKE', phonetic: '/keɪk/', id: 'Kue', emoji: '🎂', tag: '4 Huruf', speak: 'Cake' },
+              { en: 'TREE', word: 'TREE', phonetic: '/triː/', id: 'Pohon', emoji: '🌳', tag: '4 Huruf', speak: 'Tree' },
+              { en: 'MILK', word: 'MILK', phonetic: '/mɪlk/', id: 'Susu', emoji: '🥛', tag: '4 Huruf', speak: 'Milk' }
+            ]
+          },
+          {
+            name: 'Kata 5–6 Huruf',
+            items: [
+              { en: 'WATER', word: 'WATER', phonetic: '/ˈwɔː.tər/', id: 'Air Minum', emoji: '💧', tag: '5 Huruf', speak: 'Water' },
+              { en: 'SMILE', word: 'SMILE', phonetic: '/smaɪl/', id: 'Senyum', emoji: '😊', tag: '5 Huruf', speak: 'Smile' },
+              { en: 'FLOWER', word: 'FLOWER', phonetic: '/ˈflaʊ.ər/', id: 'Bunga', emoji: '🌸', tag: '6 Huruf', speak: 'Flower' },
+              { en: 'SCHOOL', word: 'SCHOOL', phonetic: '/skuːl/', id: 'Sekolah', emoji: '🏫', tag: '6 Huruf', speak: 'School' },
+              { en: 'PENCIL', word: 'PENCIL', phonetic: '/ˈpen.səl/', id: 'Pensil', emoji: '✏️', tag: '6 Huruf', speak: 'Pencil' },
+              { en: 'FRIEND', word: 'FRIEND', phonetic: '/frend/', id: 'Teman', emoji: '🤝', tag: '6 Huruf', speak: 'Friend' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm4_sentence',
+        category: 'main',
+        badge: 'Materi 4 • Kalimat',
+        title: 'Sentence Builder (Menyusun Kalimat)',
+        desc: 'Susun kata acak jadi kalimat, lengkapi kalimat rumpang, kalimat positif/negatif, & deskripsi gambar.',
+        icon: '📝',
+        theme: { border: 'border-sky-300', iconBg: 'from-sky-400 to-blue-600', btn: 'from-sky-400 to-blue-600', btnShadow: '#1D4ED8' },
+        groups: [
+          {
+            name: 'Kalimat Sehari-hari',
+            items: [
+              { en: 'I like apples', word: 'I like apples', phonetic: 'Ai laik epəls', id: 'Saya suka apel', emoji: '🍎', tag: 'Positif', speak: 'I like apples' },
+              { en: 'This is a cat', word: 'This is a cat', phonetic: 'Dis is ə kæt', id: 'Ini adalah kucing', emoji: '🐱', tag: 'Deskripsi', speak: 'This is a cat' },
+              { en: 'I go to school', word: 'I go to school', phonetic: 'Ai gou tu skul', id: 'Saya pergi ke sekolah', emoji: '🏫', tag: 'Aktivitas', speak: 'I go to school' },
+              { en: 'The sun is bright', word: 'The sun is bright', phonetic: 'De san is brait', id: 'Matahari bersinar terang', emoji: '☀️', tag: 'Alam', speak: 'The sun is bright' },
+              { en: 'I drink milk', word: 'I drink milk', phonetic: 'Ai drink milk', id: 'Saya minum susu', emoji: '🥛', tag: 'Aktivitas', speak: 'I drink milk' },
+              { en: 'She is happy', word: 'She is happy', phonetic: 'Syi is hepi', id: 'Dia merasa bahagia', emoji: '😄', tag: 'Perasaan', speak: 'She is happy' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm5_speaking',
+        category: 'main',
+        badge: 'Materi 5 • Berbicara',
+        title: 'Speaking Challenge (Berbicara)',
+        desc: 'Ucapkan lewat mikrofon, tirukan karakter, baca kalimat, sebutkan gambar, & penilaian AI.',
+        icon: '🎤',
+        theme: { border: 'border-purple-300', iconBg: 'from-violet-500 to-purple-600', btn: 'from-violet-500 to-purple-600', btnShadow: '#6D28D9' },
+        groups: [
+          {
+            name: 'Sapaan & Ungkapan',
+            items: [
+              { en: 'Good morning', word: 'Good morning', phonetic: 'Gud morning', id: 'Selamat pagi', emoji: '🌅', tag: 'Sapaan', speak: 'Good morning' },
+              { en: 'Thank you very much', word: 'Thank you very much', phonetic: 'Thengk yu veri mach', id: 'Terima kasih banyak', emoji: '🙏', tag: 'Sopan', speak: 'Thank you very much' },
+              { en: 'How are you today', word: 'How are you today', phonetic: 'Hau ar yu tudei', id: 'Apa kabarmu hari ini', emoji: '😊', tag: 'Sapaan', speak: 'How are you today' },
+              { en: 'Nice to meet you', word: 'Nice to meet you', phonetic: 'Nais tu mit yu', id: 'Senang bertemu denganmu', emoji: '🤝', tag: 'Perkenalan', speak: 'Nice to meet you' },
+              { en: 'See you tomorrow', word: 'See you tomorrow', phonetic: 'Si yu tumorou', id: 'Sampai jumpa besok', emoji: '👋', tag: 'Perpisahan', speak: 'See you tomorrow' },
+              { en: 'I am ready to learn', word: 'I am ready to learn', phonetic: 'Ai em redi tu lern', id: 'Saya siap belajar', emoji: '🚀', tag: 'Semangat', speak: 'I am ready to learn' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm6_conversation',
+        category: 'main',
+        badge: 'Materi 6 • Percakapan AI',
+        title: 'Live Conversation (Percakapan)',
+        desc: 'Guru AI, robot, hewan, simulasi belanja, pesan makanan, perkenalan diri, tanya arah, di sekolah.',
+        icon: '🤖',
+        theme: { border: 'border-fuchsia-300', iconBg: 'from-fuchsia-500 to-pink-600', btn: 'from-fuchsia-500 to-pink-600', btnShadow: '#BE185D' },
+        groups: [
+          {
+            name: 'Perkenalan & Sekolah',
+            items: [
+              { en: 'Hello my friend', word: 'Hello my friend', phonetic: 'Helou mai frend', id: 'Halo temanku', emoji: '🤖', tag: 'Dialog', speak: 'Hello my friend' },
+              { en: 'What is your name', word: 'What is your name', phonetic: 'Wot is yor neim', id: 'Siapa namamu?', emoji: '📛', tag: 'Perkenalan', speak: 'What is your name' },
+              { en: 'May I borrow a pen', word: 'May I borrow a pen', phonetic: 'Mei ai borou ə pen', id: 'Boleh saya pinjam pena?', emoji: '🖊️', tag: 'Sekolah', speak: 'May I borrow a pen' },
+              { en: 'I want an ice cream', word: 'I want an ice cream', phonetic: 'Ai wont en ais krim', id: 'Saya mau es krim', emoji: '🍦', tag: 'Belanja', speak: 'I want an ice cream' },
+              { en: 'Where is the library', word: 'Where is the library', phonetic: 'Wer is de laibreri', id: 'Di mana perpustakaan?', emoji: '📚', tag: 'Tanya Arah', speak: 'Where is the library' },
+              { en: 'Let us play together', word: 'Let us play together', phonetic: 'Let as plei tugeder', id: 'Ayo bermain bersama', emoji: '🎈', tag: 'Bermain', speak: 'Let us play together' }
+            ]
+          }
+        ]
+      },
+
+      // --- 5 LEVEL USIA (3–12 TAHUN) ---
+      {
+        id: 'age1_3_4',
+        category: 'age',
+        badge: 'LEVEL 1 • Usia 3–4 Tahun (Beginner)',
+        title: 'Playful Toddler (PAUD Awal)',
+        desc: 'Pengenalan angka 1–5, warna cerah, dan suara hewan lucu untuk anak usia 3–4 tahun.',
+        icon: '🧸',
+        theme: { border: 'border-pink-300', iconBg: 'from-pink-400 to-rose-500', btn: 'from-pink-400 to-rose-500', btnShadow: '#BE123C' },
+        groups: [
+          {
+            name: 'Angka & Hewan Lucu',
+            items: [
+              { en: 'One', word: 'One', phonetic: '/wʌn/', id: 'Satu (1)', emoji: '1️⃣', tag: 'Angka', speak: 'One' },
+              { en: 'Two', word: 'Two', phonetic: '/tuː/', id: 'Dua (2)', emoji: '2️⃣', tag: 'Angka', speak: 'Two' },
+              { en: 'Three', word: 'Three', phonetic: '/θriː/', id: 'Tiga (3)', emoji: '3️⃣', tag: 'Angka', speak: 'Three' },
+              { en: 'Dog', word: 'Dog', phonetic: '/dɒɡ/', id: 'Anjing', emoji: '🐶', tag: 'Hewan', speak: 'Dog' },
+              { en: 'Cat', word: 'Cat', phonetic: '/kæt/', id: 'Kucing', emoji: '🐱', tag: 'Hewan', speak: 'Cat' },
+              { en: 'Green', word: 'Green', phonetic: '/ɡriːn/', id: 'Hijau', emoji: '🟢', tag: 'Warna', speak: 'Green' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'age2_5_6',
+        category: 'age',
+        badge: 'LEVEL 2 • Usia 5–6 Tahun (Beginner)',
+        title: 'Kindergarten Star (TK A & TK B)',
+        desc: 'Anggota keluarga, bagian tubuh, dan benda di sekitar rumah untuk persiapan masuk SD.',
+        icon: '🎒',
+        theme: { border: 'border-amber-300', iconBg: 'from-amber-400 to-orange-500', btn: 'from-amber-400 to-orange-500', btnShadow: '#C2410C' },
+        groups: [
+          {
+            name: 'Keluarga & Tubuh',
+            items: [
+              { en: 'Mother', word: 'Mother', phonetic: '/ˈmʌð.ər/', id: 'Ibu', emoji: '👩', tag: 'Keluarga', speak: 'Mother' },
+              { en: 'Father', word: 'Father', phonetic: '/ˈfɑː.ðər/', id: 'Ayah', emoji: '👨', tag: 'Keluarga', speak: 'Father' },
+              { en: 'Eyes', word: 'Eyes', phonetic: '/aɪz/', id: 'Mata', emoji: '👀', tag: 'Tubuh', speak: 'Eyes' },
+              { en: 'Hand', word: 'Hand', phonetic: '/hænd/', id: 'Tangan', emoji: '✋', tag: 'Tubuh', speak: 'Hand' },
+              { en: 'Bag', word: 'Bag', phonetic: '/bæɡ/', id: 'Tas Sekolah', emoji: '🎒', tag: 'Benda', speak: 'Bag' },
+              { en: 'Hat', word: 'Hat', phonetic: '/hæt/', id: 'Topi', emoji: '🧢', tag: 'Benda', speak: 'Hat' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'age3_7_8',
+        category: 'age',
+        badge: 'LEVEL 3 • Usia 7–8 Tahun (Elementary)',
+        title: 'Junior Explorer (SD Kelas 1–2)',
+        desc: 'Benda di ruang kelas, hari-hari dalam seminggu, dan kalimat pendek sehari-hari.',
+        icon: '🚲',
+        theme: { border: 'border-emerald-300', iconBg: 'from-emerald-400 to-teal-500', btn: 'from-emerald-400 to-teal-500', btnShadow: '#0F766E' },
+        groups: [
+          {
+            name: 'Di Sekolah & Hobi',
+            items: [
+              { en: 'Teacher', word: 'Teacher', phonetic: '/ˈtiː.tʃər/', id: 'Guru', emoji: '👩‍🏫', tag: 'Sekolah', speak: 'Teacher' },
+              { en: 'Bicycle', word: 'Bicycle', phonetic: '/ˈbaɪ.sɪ.kəl/', id: 'Sepeda', emoji: '🚲', tag: 'Hobi', speak: 'Bicycle' },
+              { en: 'Reading', word: 'Reading', phonetic: '/ˈriː.dɪŋ/', id: 'Membaca', emoji: '📖', tag: 'Hobi', speak: 'Reading' },
+              { en: 'Drawing', word: 'Drawing', phonetic: '/ˈdrɔː.ɪŋ/', id: 'Menggambar', emoji: '🎨', tag: 'Hobi', speak: 'Drawing' },
+              { en: 'Ruler', word: 'Ruler', phonetic: '/ˈruː.lər/', id: 'Penggaris', emoji: '📏', tag: 'Sekolah', speak: 'Ruler' },
+              { en: 'Clock', word: 'Clock', phonetic: '/klɒk/', id: 'Jam Dinding', emoji: '⏰', tag: 'Benda', speak: 'Clock' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'age4_9_10',
+        category: 'age',
+        badge: 'LEVEL 4 • Usia 9–10 Tahun (Pre-Intermediate)',
+        title: 'Smart Achiever (SD Kelas 3–4)',
+        desc: 'Cita-cita & profesi, cuaca, kegiatan rutin, dan menyusun kalimat bahasa Inggris.',
+        icon: '🚀',
+        theme: { border: 'border-sky-300', iconBg: 'from-sky-400 to-blue-600', btn: 'from-sky-400 to-blue-600', btnShadow: '#1D4ED8' },
+        groups: [
+          {
+            name: 'Profesi & Cita-cita',
+            items: [
+              { en: 'Doctor', word: 'Doctor', phonetic: '/ˈdɒk.tər/', id: 'Dokter', emoji: '🩺', tag: 'Profesi', speak: 'Doctor' },
+              { en: 'Pilot', word: 'Pilot', phonetic: '/ˈpaɪ.lət/', id: 'Pilot', emoji: '👨‍✈️', tag: 'Profesi', speak: 'Pilot' },
+              { en: 'Chef', word: 'Chef', phonetic: '/ʃef/', id: 'Koki', emoji: '👨‍🍳', tag: 'Profesi', speak: 'Chef' },
+              { en: 'Scientist', word: 'Scientist', phonetic: '/ˈsaɪ.ən.tɪst/', id: 'Ilmuwan', emoji: '🔬', tag: 'Profesi', speak: 'Scientist' },
+              { en: 'Sunny day', word: 'Sunny day', phonetic: '/ˈsʌn.i deɪ/', id: 'Hari Cerah', emoji: '🌤️', tag: 'Cuaca', speak: 'Sunny day' },
+              { en: 'Rainy day', word: 'Rainy day', phonetic: '/ˈreɪ.ni deɪ/', id: 'Hari Hujan', emoji: '🌧️', tag: 'Cuaca', speak: 'Rainy day' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'age5_11_12',
+        category: 'age',
+        badge: 'LEVEL 5 • Usia 11–12 Tahun (Intermediate)',
+        title: 'English Champion (SD Kelas 5–6)',
+        desc: 'Percakapan percaya diri, lingkungan, sains dasar, dan ekspresi bahasa Inggris aktif.',
+        icon: '🏆',
+        theme: { border: 'border-purple-300', iconBg: 'from-violet-500 to-purple-600', btn: 'from-violet-500 to-purple-600', btnShadow: '#6D28D9' },
+        groups: [
+          {
+            name: 'Ekspresi & Sains',
+            items: [
+              { en: 'Save our planet', word: 'Save our planet', phonetic: 'Seiv auər plænet', id: 'Jaga planet kita', emoji: '🌍', tag: 'Lingkungan', speak: 'Save our planet' },
+              { en: 'Keep clean', word: 'Keep clean', phonetic: 'Kip klin', id: 'Jaga kebersihan', emoji: '♻️', tag: 'Lingkungan', speak: 'Keep clean' },
+              { en: 'Solar system', word: 'Solar system', phonetic: 'Soulər sistəm', id: 'Tata surya', emoji: '🪐', tag: 'Sains', speak: 'Solar system' },
+              { en: 'I love learning', word: 'I love learning', phonetic: 'Ai lav lerning', id: 'Saya suka belajar', emoji: '🏆', tag: 'Motivasi', speak: 'I love learning' },
+              { en: 'Can you help me', word: 'Can you help me', phonetic: 'Ken yu help mi', id: 'Bisakah kamu membantuku?', emoji: '🤝', tag: 'Dialog', speak: 'Can you help me' },
+              { en: 'You did a great job', word: 'You did a great job', phonetic: 'Yu did ə greit job', id: 'Kerja yang sangat bagus', emoji: '🌟', tag: 'Pujian', speak: 'You did a great job' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      user: null, // { name, avatarId, avatarEmoji }
+      selectedAvatar: AVATARS[0],
+      soundEnabled: true,
+      dashboardFilter: 'all', // 'all' | 'main' | 'age'
+      stars: 0,
+      progress: {}, // { moduleId: number (0..100) }
+      activeModule: null,
+      activeGroupIdx: 0,
+      activeMode: 'learn', // 'learn' | 'spot' | 'match' | 'build' | 'speak'
+      // Voice preferences
+      voicePrefs: {
+        enVoiceURI: '',
+        idVoiceURI: '',
+        rate: 0.90
+      },
+      // Game states
+      spotTarget: null,
+      spotOptions: [],
+      matchSelectedLeft: null,
+      matchSolved: [],
+      buildTarget: null,
+      buildTiles: [],
+      buildAnswer: [],
+      aiChatLog: []
+    };
+
+    /* =========================================================================
+       3. NATURAL AUDIO & SPEECH ENGINE (Smart Neural/Natural Voice Prioritization)
+       ========================================================================= */
+    let audioCtx = null;
+    let availableVoices = [];
+    let activeUtteranceRef = null; // Mencegah bug garbage collection Chrome yang memotong kalimat
+
+    function playTone(type = 'pop') {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    /**
+     * Menilai kualitas kealamian (naturalness) suara sistem/browser
+     * Prioritas tertinggi: Microsoft Online (Natural)/Neural, Google Cloud Voices, Apple Enhanced/Siri.
+     */
+    function scoreNaturalVoice(voice, targetLang) {
+      const name = (voice.name || '').toLowerCase();
+      const lang = (voice.lang || '').toLowerCase().replace('_', '-');
+      const isIndo = targetLang.startsWith('id');
+      let score = 0;
+
+      // Kecocokan bahasa
+      if (isIndo) {
+        if (lang === 'id-id') score += 50;
+        else if (lang.startsWith('id')) score += 40;
+        else return -1000;
+      } else {
+        if (lang === 'en-us') score += 50;
+        else if (lang === 'en-gb') score += 42;
+        else if (lang.startsWith('en')) score += 30;
+        else return -1000;
+      }
+
+      // Bonus besar untuk suara Neural / Natural (Microsoft Edge, Chrome, macOS/iOS)
+      if (name.includes('natural')) score += 120;
+      if (name.includes('neural')) score += 110;
+      if (name.includes('online')) score += 40;
+
+      // Suara unggulan yang hangat & ramah anak
+      if (isIndo) {
+        if (name.includes('gadis')) score += 90;
+        if (name.includes('ardi')) score += 75;
+        if (name.includes('google') && name.includes('indonesia')) score += 85;
+        if (name.includes('damayanti')) score += 65;
+      } else {
+        if (name.includes('ana')) score += 95;       // Microsoft Ana (suara anak/ramah)
+        if (name.includes('aria')) score += 90;      // Microsoft Aria Natural
+        if (name.includes('jenny')) score += 88;     // Microsoft Jenny Natural
+        if (name.includes('emma') || name.includes('ava')) score += 85;
+        if (name.includes('google us english')) score += 85;
+        if (name.includes('google uk english female')) score += 80;
+        if (name.includes('samantha') || name.includes('karen') || name.includes('moira')) score += 70;
+        if (name.includes('enhanced') || name.includes('premium') || name.includes('siri')) score += 65;
+      }
+
+      // Penalti untuk suara robotik/lama
+      if (name.includes('espeak') || name.includes('compact') || name.includes('eloquence')) score -= 80;
+
+      return score;
+    }
+
+    function getBestNaturalVoice(lang = 'en-US') {
+      if (!availableVoices.length && 'speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (!availableVoices.length) return null;
+
+      const isIndo = lang.toLowerCase().startsWith('id');
+      const preferredURI = isIndo ? state.voicePrefs.idVoiceURI : state.voicePrefs.enVoiceURI;
+
+      // Gunakan suara pilihan pengguna jika ada
+      if (preferredURI) {
+        const chosen = availableVoices.find(v => v.voiceURI === preferredURI);
+        if (chosen) return chosen;
+      }
+
+      // Pilih otomatis suara dengan skor natural tertinggi
+      let bestVoice = null;
+      let bestScore = -999;
+      for (const v of availableVoices) {
+        const s = scoreNaturalVoice(v, isIndo ? 'id' : 'en');
+        if (s > bestScore) {
+          bestScore = s;
+          bestVoice = v;
+        }
+      }
+      return bestVoice;
+    }
+
+    function initNaturalVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const load = () => {
+        const list = window.speechSynthesis.getVoices();
+        if (list && list.length) {
+          availableVoices = list;
+          populateVoiceSelectors();
+        }
+      };
+      load();
+      window.speechSynthesis.onvoiceschanged = load;
+    }
+
+    function populateVoiceSelectors() {
+      const selEn = document.getElementById('selectVoiceEn');
+      const selId = document.getElementById('selectVoiceId');
+      if (!selEn || !selId) return;
+
+      const enVoices = availableVoices
+        .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+        .sort((a, b) => scoreNaturalVoice(b, 'en') - scoreNaturalVoice(a, 'en'));
+
+      const idVoices = availableVoices
+        .filter(v => (v.lang || '').toLowerCase().startsWith('id'))
+        .sort((a, b) => scoreNaturalVoice(b, 'id') - scoreNaturalVoice(a, 'id'));
+
+      const buildOptions = (voices, selectedURI, autoLabel) => {
+        const opts = [`<option value="">✨ Otomatis (${autoLabel})</option>`];
+        voices.forEach(v => {
+          const isNat = /natural|neural|google|samantha|gadis|aria|ana|jenny/i.test(v.name);
+          const tag = isNat ? '⭐ ' : '';
+          opts.push(
+            `<option value="${v.voiceURI}" ${v.voiceURI === selectedURI ? 'selected' : ''}>${tag}${v.name} (${v.lang})</option>`
+          );
+        });
+        return opts.join('');
+      };
+
+      const bestEnName = enVoices[0] ? enVoices[0].name : 'Default Sistem';
+      const bestIdName = idVoices[0] ? idVoices[0].name : 'Default Sistem';
+
+      selEn.innerHTML = buildOptions(enVoices, state.voicePrefs.enVoiceURI, bestEnName);
+      selId.innerHTML = buildOptions(idVoices, state.voicePrefs.idVoiceURI, bestIdName);
+
+      const rateInput = document.getElementById('rangeVoiceRate');
+      if (rateInput) {
+        rateInput.value = state.voicePrefs.rate;
+        updateVoiceRateLabel(state.voicePrefs.rate);
+      }
+    }
+
+    function speakText(text, lang = 'en-US') {
+      if (!state.soundEnabled) return;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const synth = window.speechSynthesis;
+        const wasSpeaking = synth.speaking || synth.pending;
+        synth.cancel();
+
+        const runSpeak = () => {
+          const utter = new SpeechSynthesisUtterance(text);
+          const bestVoice = getBestNaturalVoice(lang);
+          const isIndo = lang.toLowerCase().startsWith('id');
+          const baseRate = Number(state.voicePrefs.rate) || 0.90;
+
+          if (bestVoice) {
+            utter.voice = bestVoice;
+            utter.lang = bestVoice.lang;
+          } else {
+            utter.lang = lang;
+          }
+
+          // Suara neural/natural paling alami di pitch 1.0 (tidak cempreng/robotik)
+          const isNeuralVoice = bestVoice && /natural|neural|google/i.test(bestVoice.name);
+          utter.pitch = isNeuralVoice ? 1.0 : 1.03;
+          utter.rate = isIndo ? Math.min(1.15, baseRate + 0.06) : baseRate;
+          utter.volume = 1.0;
+
+          activeUtteranceRef = utter;
+          utter.onend = () => { activeUtteranceRef = null; };
+          utter.onerror = () => { activeUtteranceRef = null; };
+
+          synth.speak(utter);
+        };
+
+        // Jeda singkat agar suku kata pertama tidak terpotong setelah cancel()
+        if (wasSpeaking) {
+          setTimeout(runSpeak, 40);
+        } else {
+          runSpeak();
+        }
+      } catch (e) {
+        // Fallback silently
+      }
+    }
+
+    function openVoiceModal() {
+      playTone('pop');
+      populateVoiceSelectors();
+      document.getElementById('voiceModal').classList.remove('hidden');
+    }
+
+    function closeVoiceModal() {
+      playTone('pop');
+      document.getElementById('voiceModal').classList.add('hidden');
+    }
+
+    function onVoicePreferenceChange(type, voiceURI) {
+      if (type === 'en') state.voicePrefs.enVoiceURI = voiceURI;
+      else state.voicePrefs.idVoiceURI = voiceURI;
+      saveState();
+    }
+
+    function onVoiceRateChange(val) {
+      state.voicePrefs.rate = parseFloat(val);
+      updateVoiceRateLabel(state.voicePrefs.rate);
+      saveState();
+    }
+
+    function updateVoiceRateLabel(rate) {
+      const lbl = document.getElementById('voiceRateLabel');
+      if (!lbl) return;
+      let desc = 'Natural Anak';
+      if (rate <= 0.8) desc = 'Pelan & Jelas';
+      else if (rate >= 1.05) desc = 'Cepat';
+      lbl.textContent = `${Number(rate).toFixed(2)}x (${desc})`;
+    }
+
+    function testNaturalVoice(lang) {
+      playTone('pop');
+      if (lang === 'en-US') {
+        speakText('Hello friend! Let us learn English together with fun games!', 'en-US');
+      } else {
+        speakText('Halo teman! Ayo kita belajar bahasa Inggris dengan suara yang jelas dan alami.', 'id-ID');
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById('btnSoundToggle');
+      btn.textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (!state.soundEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (state.soundEnabled) playTone('pop');
+      showToast(state.soundEnabled ? '🔊 Suara diaktifkan!' : '🔇 Suara dimatikan', 'bg-sky-500');
+    }
+
+    /* =========================================================================
+       4. PERSISTENCE (LocalStorage + Google Apps Script Bridge)
+       ========================================================================= */
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem('bbiu_zainal_state_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.stars = parsed.stars || 0;
+          state.progress = parsed.progress || {};
+          if (parsed.user) {
+            state.user = parsed.user;
+          }
+          if (parsed.voicePrefs) {
+            state.voicePrefs = { ...state.voicePrefs, ...parsed.voicePrefs };
+          }
+        }
+      } catch (e) {
+        // Ignore storage error
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('bbiu_zainal_state_v1', JSON.stringify({
+          user: state.user,
+          stars: state.stars,
+          progress: state.progress,
+          voicePrefs: state.voicePrefs
+        }));
+        // Sync to Google Apps Script if deployed inside GAS
+        if (typeof google !== 'undefined' && google.script && google.script.run && state.user) {
+          google.script.run.saveStudentProgress({
+            name: state.user.name,
+            avatar: state.user.avatarEmoji,
+            stars: state.stars,
+            overallPercent: getOverallProgress(),
+            timestamp: new Date().toISOString()
+          });
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function addProgress(moduleId, deltaPercent = 15, earnedStars = 1) {
+      const current = state.progress[moduleId] || 0;
+      state.progress[moduleId] = Math.min(100, current + deltaPercent);
+      state.stars += earnedStars;
+      saveState();
+      updateHeaderProgressUI();
+    }
+
+    function getOverallProgress() {
+      const total = MODULES.reduce((acc, m) => acc + (state.progress[m.id] || 0), 0);
+      return Math.round(total / MODULES.length);
+    }
+
+    /* =========================================================================
+       5. UI HELPERS (Toast, Clock, Modal)
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(message, bgClass = 'bg-emerald-500') {
+      const el = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      const txt = document.getElementById('toastText');
+      txt.textContent = message;
+      inner.className = `px-6 py-3 rounded-2xl font-extrabold text-white shadow-xl flex items-center gap-2 text-sm sm:text-base border-2 border-white/40 animate-pop ${bgClass}`;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function startLiveClock() {
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      function tick() {
+        const now = new Date();
+        const dateEl = document.getElementById('liveDate');
+        const clockEl = document.getElementById('liveClock');
+        if (dateEl) {
+          const dStr = `${days[now.getDay()]}, ${String(now.getDate()).padStart(2, '0')} ${months[now.getMonth()]} ${now.getFullYear()}`;
+          dateEl.textContent = `📅 ${dStr}`;
+        }
+        if (clockEl) {
+          const tStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+          clockEl.textContent = `⏰ ${tStr}`;
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function openProfileModal() {
+      playTone('pop');
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      playTone('pop');
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       6. LOGIN VIEW
+       ========================================================================= */
+    function renderAvatars() {
+      const grid = document.getElementById('avatarGrid');
+      grid.innerHTML = AVATARS.map(av => {
+        const active = state.selectedAvatar.id === av.id;
+        return `
+          <button type="button" onclick="selectAvatar('${av.id}')"
+            class="flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 transition cursor-pointer ${
+              active
+                ? 'border-amber-400 bg-amber-50 shadow-md scale-105'
+                : 'border-slate-200 bg-white hover:border-sky-300 hover:bg-sky-50/40'
+            }">
+            <span class="text-3xl sm:text-4xl mb-1">${av.emoji}</span>
+            <span class="text-xs font-extrabold text-slate-700">${av.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectAvatar(id) {
+      playTone('pop');
+      state.selectedAvatar = AVATARS.find(a => a.id === id) || AVATARS[0];
+      renderAvatars();
+    }
+
+    function handleLogin() {
+      const input = document.getElementById('inputName');
+      const name = input.value.trim();
+      if (!name) {
+        playTone('error');
+        input.classList.add('animate-shake', 'border-rose-400');
+        setTimeout(() => input.classList.remove('animate-shake', 'border-rose-400'), 450);
+        showToast('✏️ Yuk tulis nama panggilan kamu dulu ya!', 'bg-rose-500');
+        input.focus();
+        return;
+      }
+      playTone('success');
+      state.user = {
+        name,
+        avatarId: state.selectedAvatar.id,
+        avatarEmoji: state.selectedAvatar.emoji
+      };
+      saveState();
+      showDashboard();
+      showToast(`🎉 Berhasil masuk! Selamat datang, ${name}!`, 'bg-emerald-500');
+      speakText(`Welcome ${name}! Let us learn English together!`, 'en-US');
+    }
+
+    function logoutUser() {
+      playTone('pop');
+      state.user = null;
+      saveState();
+      document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('viewDashboard').classList.add('hidden');
+      document.getElementById('viewModule').classList.add('hidden');
+      document.getElementById('viewLogin').classList.remove('hidden');
+      document.getElementById('inputName').value = '';
+      showToast('👋 Sampai jumpa lagi!', 'bg-indigo-500');
+    }
+
+    /* =========================================================================
+       7. DASHBOARD VIEW
+       ========================================================================= */
+    function showDashboard() {
+      document.getElementById('viewLogin').classList.add('hidden');
+      document.getElementById('viewModule').classList.add('hidden');
+      document.getElementById('viewDashboard').classList.remove('hidden');
+      document.getElementById('btnLogout').classList.remove('hidden');
+
+      document.getElementById('dashAvatar').textContent = state.user.avatarEmoji;
+      document.getElementById('dashUserName').textContent = state.user.name;
+
+      updateHeaderProgressUI();
+      setDashboardFilter(state.dashboardFilter, false);
+    }
+
+    function updateHeaderProgressUI() {
+      const pct = getOverallProgress();
+      const overallEl = document.getElementById('overallPercent');
+      const overallBar = document.getElementById('overallBar');
+      const starBadge = document.getElementById('starBadge');
+      if (overallEl) overallEl.textContent = `${pct}%`;
+      if (overallBar) overallBar.style.width = `${pct}%`;
+      if (starBadge) starBadge.textContent = `⭐ ${state.stars} Bintang`;
+
+      if (state.activeModule) {
+        const mp = state.progress[state.activeModule.id] || 0;
+        const modP = document.getElementById('modProgressText');
+        if (modP) modP.textContent = `${mp}%`;
+      }
+    }
+
+    function setDashboardFilter(filter, withSound = true) {
+      if (withSound) playTone('pop');
+      state.dashboardFilter = filter;
+
+      const tabs = [
+        { id: 'tabAll', key: 'all' },
+        { id: 'tabMain', key: 'main' },
+        { id: 'tabAge', key: 'age' }
+      ];
+      tabs.forEach(t => {
+        const el = document.getElementById(t.id);
+        if (t.key === filter) {
+          el.className = 'btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-2 border-white bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-[0_4px_0_#4338CA]';
+        } else {
+          el.className = 'btn-3d px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 shadow-[0_3px_0_#CBD5E1]';
+        }
+      });
+
+      renderModulesGrid();
+    }
+
+    function renderModulesGrid() {
+      const grid = document.getElementById('modulesGrid');
+      const list = MODULES.filter(m => state.dashboardFilter === 'all' || m.category === state.dashboardFilter);
+
+      grid.innerHTML = list.map(m => {
+        const pct = state.progress[m.id] || 0;
+        return `
+          <div class="bg-white rounded-[2rem] border-2 ${m.theme.border} shadow-md hover:shadow-xl transition p-5 flex flex-col justify-between animate-pop">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${m.theme.iconBg} flex items-center justify-center text-3xl shadow-md border-2 border-white">
+                  ${m.icon}
+                </div>
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-extrabold">
+                  ${m.badge}
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-slate-800 text-lg sm:text-xl leading-snug mb-2">
+                ${m.title}
+              </h3>
+              <p class="text-slate-500 text-xs sm:text-sm font-semibold leading-relaxed mb-4">
+                ${m.desc}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-1.5">
+                <span>Progres Belajar</span>
+                <span class="text-indigo-600">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+                <div class="h-full bg-gradient-to-r ${m.theme.btn} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="openModule('${m.id}', 'learn')"
+                  class="btn-3d py-2.5 px-3 rounded-2xl bg-gradient-to-r ${m.theme.btn} text-white font-display font-bold text-sm shadow-[0_4px_0_${m.theme.btnShadow}] border-2 border-white flex items-center justify-center gap-1.5">
+                  📖 Belajar
+                </button>
+                <button onclick="openModule('${m.id}', 'spot')"
+                  class="btn-3d py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-900 font-display font-bold text-sm shadow-[0_4px_0_#D97706] border-2 border-white flex items-center justify-center gap-1.5">
+                  🎮 Game
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. MODULE LEARNING & GAME ENGINE (5 INTERACTIVE MODES)
+       ========================================================================= */
+    function openModule(moduleId, initialMode = 'learn') {
+      playTone('pop');
+      const mod = MODULES.find(m => m.id === moduleId);
+      if (!mod) return;
+
+      state.activeModule = mod;
+      state.activeGroupIdx = 0;
+      state.aiChatLog = [
+        {
+          sender: 'ai',
+          en: `Hello ${state.user.name}! I am your English AI Buddy. Ready to practice ${mod.title}?`,
+          id: `Halo ${state.user.name}! Aku teman AI Bahasa Inggrismu. Siap berlatih?`
+        }
+      ];
+
+      document.getElementById('viewDashboard').classList.add('hidden');
+      document.getElementById('viewModule').classList.remove('hidden');
+
+      document.getElementById('modBadge').textContent = mod.badge;
+      document.getElementById('modTitle').textContent = mod.title;
+      updateHeaderProgressUI();
+      renderSubGroups();
+      setModuleMode(initialMode, false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToDashboard() {
+      playTone('pop');
+      state.activeModule = null;
+      showDashboard();
+    }
+
+    function renderSubGroups() {
+      const bar = document.getElementById('subGroupBar');
+      const groups = state.activeModule.groups;
+      bar.innerHTML = groups.map((g, idx) => {
+        const active = idx === state.activeGroupIdx;
+        return `
+          <button onclick="selectSubGroup(${idx})"
+            class="btn-3d px-4 py-2 rounded-full font-extrabold text-xs sm:text-sm border-2 transition ${
+              active
+                ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white border-white shadow-md'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'
+            }">
+            ${g.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSubGroup(idx) {
+      playTone('pop');
+      state.activeGroupIdx = idx;
+      renderSubGroups();
+      renderActiveMode();
+    }
+
+    function setModuleMode(mode, withSound = true) {
+      if (withSound) playTone('pop');
+      state.activeMode = mode;
+
+      ['learn', 'spot', 'match', 'build', 'speak'].forEach(m => {
+        const btn = document.getElementById(`modeBtn_${m}`);
+        if (m === mode) {
+          btn.className = 'mode-tab flex-1 min-w-[140px] py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md transition';
+        } else {
+          btn.className = 'mode-tab flex-1 min-w-[140px] py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-sky-50 transition';
+        }
+      });
+
+      renderActiveMode();
+    }
+
+    function getCurrentItems() {
+      return state.activeModule.groups[state.activeGroupIdx].items;
+    }
+
+    function renderActiveMode() {
+      if (state.activeMode === 'learn') renderModeLearn();
+      else if (state.activeMode === 'spot') initModeSpot();
+      else if (state.activeMode === 'match') initModeMatch();
+      else if (state.activeMode === 'build') initModeBuild();
+      else if (state.activeMode === 'speak') renderModeSpeak();
+    }
+
+    /* ----- MODE 1: BELAJAR & OBJEK (FLASHCARDS) ----- */
+    function renderModeLearn() {
+      const ws = document.getElementById('moduleWorkspace');
+      const items = getCurrentItems();
+
+      ws.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 animate-pop">
+          ${items.map((item, idx) => `
+            <div class="bg-white rounded-[2rem] border-2 border-indigo-100 shadow-md hover:shadow-lg transition p-5 text-center relative">
+              <span class="absolute top-4 right-4 px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-extrabold">
+                ${item.tag}
+              </span>
+
+              <div onclick="speakCardEnglish(${idx})" class="w-28 h-28 mx-auto my-3 rounded-3xl bg-amber-50/70 border-2 border-amber-200 flex items-center justify-center text-6xl cursor-pointer hover:scale-105 transition">
+                ${item.emoji}
+              </div>
+
+              <div class="font-display font-bold text-2xl text-indigo-900 mb-0.5">${item.en}</div>
+              <div class="text-xs font-extrabold text-orange-500 mb-1">${item.phonetic}</div>
+              <div class="text-sm font-extrabold text-slate-700 mb-4">
+                Artinya: <span class="text-emerald-600">${item.id}</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="speakCardEnglish(${idx})"
+                  class="btn-3d py-2.5 px-3 rounded-xl bg-gradient-to-b from-sky-400 to-blue-500 text-white font-extrabold text-xs shadow-[0_3px_0_#1D4ED8] flex items-center justify-center gap-1">
+                  🔊 English
+                </button>
+                <button onclick="speakCardIndo(${idx})"
+                  class="btn-3d py-2.5 px-3 rounded-xl bg-gradient-to-b from-amber-400 to-yellow-500 text-slate-900 font-extrabold text-xs shadow-[0_3px_0_#D97706] flex items-center justify-center gap-1">
+                  🗣️ Jelaskan
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function speakCardEnglish(idx) {
+      const item = getCurrentItems()[idx];
+      playTone('pop');
+      speakText(item.speak || item.word, 'en-US');
+      addProgress(state.activeModule.id, 4, 1);
+    }
+
+    function speakCardIndo(idx) {
+      const item = getCurrentItems()[idx];
+      playTone('pop');
+      speakText(`${item.word} artinya adalah ${item.id}. Ayo ulangi bersama!`, 'id-ID');
+    }
+
+    /* ----- MODE 2: SPOT & PILIH (IDENTIFIKASI GAMBAR) ----- */
+    function initModeSpot() {
+      const items = getCurrentItems();
+      const target = items[Math.floor(Math.random() * items.length)];
+      const others = items.filter(i => i.word !== target.word).sort(() => 0.5 - Math.random()).slice(0, 2);
+      const options = [target, ...others].sort(() => 0.5 - Math.random());
+
+      state.spotTarget = target;
+      state.spotOptions = options;
+      renderModeSpot();
+      setTimeout(() => speakText(target.speak || target.word, 'en-US'), 250);
+    }
+
+    function renderModeSpot() {
+      const ws = document.getElementById('moduleWorkspace');
+      const target = state.spotTarget;
+
+      ws.innerHTML = `
+        <div class="bg-white rounded-[2rem] border-2 border-indigo-200 shadow-lg p-6 sm:p-8 text-center animate-pop">
+          <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black uppercase tracking-wider mb-4">
+            🎯 AKSI: IDENTIFIKASI &amp; SPOT (TUNJUKKAN OBJEK)
+          </div>
+
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800 mb-4">
+            ${state.user.name}, coba tunjukkan &amp; sentuh gambar:
+          </h3>
+
+          <button onclick="speakText('${(target.speak || target.word).replace(/'/g, "\\'")}', 'en-US')"
+            class="btn-3d inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-sky-500 text-white font-display font-bold text-2xl sm:text-3xl shadow-[0_5px_0_#1D4ED8] border-2 border-white mb-8">
+            "${target.en}" <span class="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center text-lg">🔊</span>
+          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+            ${state.spotOptions.map((opt, i) => `
+              <button onclick="checkSpotAnswer(${i}, this)"
+                class="btn-3d bg-sky-50/40 hover:bg-sky-50 border-2 border-sky-200 hover:border-sky-400 rounded-3xl p-6 flex flex-col items-center justify-center transition shadow-sm">
+                <span class="text-6xl sm:text-7xl mb-3">${opt.emoji}</span>
+                <span class="font-extrabold text-slate-700 text-sm sm:text-base">${opt.id}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkSpotAnswer(idx, btnEl) {
+      const chosen = state.spotOptions[idx];
+      if (chosen.word === state.spotTarget.word) {
+        playTone('success');
+        btnEl.classList.add('border-emerald-500', 'bg-emerald-50');
+        addProgress(state.activeModule.id, 12, 2);
+        showToast(`🌟 Hebat ${state.user.name}! Jawaban benar! +2 Bintang`, 'bg-emerald-500');
+        speakText('Great job!', 'en-US');
+        setTimeout(() => initModeSpot(), 1100);
+      } else {
+        playTone('error');
+        btnEl.classList.add('animate-shake', 'border-rose-400', 'bg-rose-50');
+        setTimeout(() => btnEl.classList.remove('animate-shake', 'border-rose-400', 'bg-rose-50'), 450);
+        showToast('💡 Belum tepat, coba dengarkan lagi ya!', 'bg-amber-500');
+        speakText(state.spotTarget.speak || state.spotTarget.word, 'en-US');
+      }
+    }
+
+    /* ----- MODE 3: GESER & COCOK (MATCHING PAIRS) ----- */
+    function initModeMatch() {
+      const items = [...getCurrentItems()].sort(() => 0.5 - Math.random()).slice(0, 4);
+      state.matchPairs = items;
+      state.matchRightOrder = [...items].sort(() => 0.5 - Math.random());
+      state.matchSelectedLeft = null;
+      state.matchSolved = [];
+      renderModeMatch();
+    }
+
+    function renderModeMatch() {
+      const ws = document.getElementById('moduleWorkspace');
+      ws.innerHTML = `
+        <div class="bg-white rounded-[2rem] border-2 border-emerald-200 shadow-lg p-6 sm:p-8 animate-pop">
+          <div class="text-center mb-6">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-black uppercase">
+              🧲 COCOKKAN KATA BAHASA INGGRIS &amp; ARTINYA
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800 mt-2">
+              Pilih kartu di kiri, lalu pasangkan dengan gambar di kanan!
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            <!-- Left Column: English -->
+            <div class="space-y-3">
+              ${state.matchPairs.map(item => {
+                const solved = state.matchSolved.includes(item.word);
+                const selected = state.matchSelectedLeft === item.word;
+                return `
+                  <button ${solved ? 'disabled' : ''} onclick="selectMatchLeft('${item.word.replace(/'/g, "\\'")}')"
+                    class="w-full p-4 rounded-2xl border-2 font-display font-bold text-lg flex items-center justify-between transition ${
+                      solved
+                        ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-70'
+                        : selected
+                          ? 'bg-indigo-500 border-indigo-600 text-white shadow-md scale-[1.02]'
+                          : 'bg-white border-sky-200 hover:border-indigo-400 text-slate-800'
+                    }">
+                    <span>${item.en}</span>
+                    <span>${solved ? '✅' : '🔊'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Right Column: Emoji + Indo -->
+            <div class="space-y-3">
+              ${state.matchRightOrder.map(item => {
+                const solved = state.matchSolved.includes(item.word);
+                return `
+                  <button ${solved ? 'disabled' : ''} onclick="selectMatchRight('${item.word.replace(/'/g, "\\'")}')"
+                    class="w-full p-4 rounded-2xl border-2 font-extrabold text-base flex items-center gap-3 transition ${
+                      solved
+                        ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-70'
+                        : 'bg-amber-50/50 border-amber-200 hover:border-amber-400 text-slate-800'
+                    }">
+                    <span class="text-3xl">${item.emoji}</span>
+                    <span class="flex-1 text-left">${item.id}</span>
+                    <span>${solved ? '⭐' : '👉'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMatchLeft(word) {
+      playTone('pop');
+      state.matchSelectedLeft = word;
+      speakText(word, 'en-US');
+      renderModeMatch();
+    }
+
+    function selectMatchRight(word) {
+      if (!state.matchSelectedLeft) {
+        showToast('👆 Pilih dulu kartu Bahasa Inggris di sebelah kiri!', 'bg-sky-500');
+        return;
+      }
+      if (state.matchSelectedLeft === word) {
+        playTone('success');
+        state.matchSolved.push(word);
+        state.matchSelectedLeft = null;
+        addProgress(state.activeModule.id, 10, 2);
+        renderModeMatch();
+        if (state.matchSolved.length === state.matchPairs.length) {
+          showToast('🎉 Keren! Semua pasangan berhasil dicocokkan! +2 Bintang', 'bg-emerald-500');
+          speakText('Awesome! You matched them all!', 'en-US');
+          setTimeout(() => initModeMatch(), 1500);
+        }
+      } else {
+        playTone('error');
+        showToast('😅 Belum cocok, coba pasangan lain ya!', 'bg-rose-500');
+        state.matchSelectedLeft = null;
+        renderModeMatch();
+      }
+    }
+
+    /* ----- MODE 4: SUSUN & TULIS (WORD / SENTENCE SCRAMBLE) ----- */
+    function initModeBuild() {
+      const items = getCurrentItems();
+      const target = items[Math.floor(Math.random() * items.length)];
+      state.buildTarget = target;
+
+      // If sentence (contains space), split by words; else split by uppercase letters
+      const isSentence = target.word.includes(' ');
+      const rawPieces = isSentence ? target.word.split(' ') : target.word.toUpperCase().split('');
+      state.buildIsSentence = isSentence;
+      state.buildTiles = rawPieces.map((val, idx) => ({ id: idx, val, used: false })).sort(() => 0.5 - Math.random());
+      state.buildAnswer = [];
+      renderModeBuild();
+    }
+
+    function renderModeBuild() {
+      const ws = document.getElementById('moduleWorkspace');
+      const t = state.buildTarget;
+
+      ws.innerHTML = `
+        <div class="bg-white rounded-[2rem] border-2 border-sky-200 shadow-lg p-6 sm:p-8 text-center animate-pop">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-black uppercase mb-3">
+            🧩 SUSUN ${state.buildIsSentence ? 'KATA MENJADI KALIMAT' : 'HURUF MENJADI KATA'}
+          </span>
+
+          <div class="w-24 h-24 mx-auto my-3 rounded-3xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center text-6xl">
+            ${t.emoji}
+          </div>
+          <p class="font-extrabold text-slate-700 text-lg mb-1">Arti: <span class="text-emerald-600">${t.id}</span></p>
+          <button onclick="speakText('${t.word.replace(/'/g, "\\'")}', 'en-US')" class="text-xs font-extrabold text-sky-600 underline mb-5">
+            🔊 Dengar Petunjuk Suara
+          </button>
+
+          <!-- Answer Slots -->
+          <div class="min-h-[64px] max-w-xl mx-auto p-3 rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 flex flex-wrap items-center justify-center gap-2 mb-6">
+            ${state.buildAnswer.length === 0
+              ? '<span class="text-slate-400 font-bold text-sm">Ketuk kotak di bawah untuk menyusun...</span>'
+              : state.buildAnswer.map((tile, idx) => `
+                  <button onclick="removeBuildTile(${idx})"
+                    class="btn-3d px-4 py-2 rounded-xl bg-indigo-500 text-white font-display font-bold text-lg shadow-[0_3px_0_#3730A3]">
+                    ${tile.val}
+                  </button>
+                `).join('')
+            }
+          </div>
+
+          <!-- Available Tiles -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 max-w-xl mx-auto mb-6">
+            ${state.buildTiles.map(tile => `
+              <button ${tile.used ? 'disabled' : ''} onclick="pickBuildTile(${tile.id})"
+                class="btn-3d px-4 py-2.5 rounded-xl font-display font-bold text-lg border-2 transition ${
+                  tile.used
+                    ? 'bg-slate-100 border-slate-200 text-slate-300'
+                    : 'bg-amber-400 border-white text-slate-900 shadow-[0_4px_0_#D97706]'
+                }">
+                ${tile.val}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="resetBuildTiles()" class="btn-3d px-5 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-sm">
+              🔄 Ulangi
+            </button>
+            <button onclick="checkBuildAnswer()" class="btn-3d px-7 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-base shadow-[0_4px_0_#0F766E]">
+              ✅ Periksa Jawaban
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickBuildTile(id) {
+      const tile = state.buildTiles.find(t => t.id === id);
+      if (!tile || tile.used) return;
+      playTone('pop');
+      tile.used = true;
+      state.buildAnswer.push(tile);
+      renderModeBuild();
+    }
+
+    function removeBuildTile(ansIdx) {
+      playTone('pop');
+      const removed = state.buildAnswer.splice(ansIdx, 1)[0];
+      const orig = state.buildTiles.find(t => t.id === removed.id);
+      if (orig) orig.used = false;
+      renderModeBuild();
+    }
+
+    function resetBuildTiles() {
+      playTone('pop');
+      state.buildTiles.forEach(t => t.used = false);
+      state.buildAnswer = [];
+      renderModeBuild();
+    }
+
+    function checkBuildAnswer() {
+      const built = state.buildAnswer.map(t => t.val).join(state.buildIsSentence ? ' ' : '');
+      const expected = state.buildIsSentence ? state.buildTarget.word : state.buildTarget.word.toUpperCase();
+      if (built.toLowerCase() === expected.toLowerCase()) {
+        playTone('success');
+        addProgress(state.activeModule.id, 15, 3);
+        showToast(`🎉 Luar biasa! "${state.buildTarget.word}" benar! +3 Bintang`, 'bg-emerald-500');
+        speakText(`Excellent! ${state.buildTarget.word}`, 'en-US');
+        setTimeout(() => initModeBuild(), 1400);
+      } else {
+        playTone('error');
+        showToast('🧩 Susunannya belum pas, coba lagi ya!', 'bg-rose-500');
+      }
+    }
+
+    /* ----- MODE 5: BICARA & AI CHAT ----- */
+    function renderModeSpeak() {
+      const ws = document.getElementById('moduleWorkspace');
+      const items = getCurrentItems();
+      const sample = items[0];
+
+      ws.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 animate-pop">
+          <!-- Left: Speaking Practice with Mic -->
+          <div class="bg-white rounded-[2rem] border-2 border-purple-200 shadow-lg p-6 text-center flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-black uppercase mb-3">
+                🎤 LATIHAN BERBICARA (AI VOICE)
+              </span>
+              <h3 class="font-display text-xl font-bold text-slate-800 mb-3">
+                Dengarkan lalu ucapkan kata berikut:
+              </h3>
+              <div class="p-4 rounded-3xl bg-purple-50/70 border-2 border-purple-200 mb-4">
+                <div class="text-5xl mb-2">${sample.emoji}</div>
+                <div class="font-display text-2xl font-bold text-purple-900">${sample.word}</div>
+                <div class="text-xs font-bold text-purple-600">${sample.phonetic} • ${sample.id}</div>
+              </div>
+              <div id="speechResult" class="text-sm font-extrabold text-slate-500 min-h-[28px] mb-4">
+                Tekan tombol mikrofon untuk mulai berbicara!
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-3">
+              <button onclick="speakText('${sample.word.replace(/'/g, "\\'")}', 'en-US')"
+                class="btn-3d px-5 py-3 rounded-2xl bg-sky-500 text-white font-display font-bold text-sm shadow-[0_4px_0_#0369A1]">
+                🔊 Dengar Contoh
+              </button>
+              <button onclick="startSpeechRecognition('${sample.word.replace(/'/g, "\\'")}')"
+                class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-500 to-fuchsia-600 text-white font-display font-bold text-sm shadow-[0_4px_0_#7E22CE]">
+                🎤 Mulai Ucapkan
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live AI Buddy Conversation -->
+          <div class="bg-white rounded-[2rem] border-2 border-fuchsia-200 shadow-lg p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fuchsia-50 text-fuchsia-700 text-xs font-black uppercase">
+                  🤖 LIVE AI CONVERSATION
+                </span>
+                <span class="text-xs font-extrabold text-emerald-600">● Online</span>
+              </div>
+
+              <div id="aiChatBox" class="h-52 overflow-y-auto space-y-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 mb-4">
+                ${state.aiChatLog.map(msg => `
+                  <div class="flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-[85%] px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold ${
+                      msg.sender === 'user'
+                        ? 'bg-indigo-500 text-white rounded-br-none'
+                        : 'bg-white border border-fuchsia-200 text-slate-800 rounded-bl-none shadow-sm'
+                    }">
+                      <div>${msg.en}</div>
+                      ${msg.id ? `<div class="text-[11px] opacity-75 mt-0.5">${msg.id}</div>` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Quick Reply English Phrases -->
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-500 mb-2">Pilih balasan Bahasa Inggris kamu:</div>
+              <div class="flex flex-wrap gap-2">
+                ${items.slice(0, 3).map(it => `
+                  <button onclick="sendAiChatReply('${it.word.replace(/'/g, "\\'")}', '${it.id.replace(/'/g, "\\'")}')"
+                    class="btn-3d px-3 py-1.5 rounded-xl bg-fuchsia-100 hover:bg-fuchsia-200 text-fuchsia-900 font-extrabold text-xs">
+                    💬 "${it.word}"
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startSpeechRecognition(expectedWord) {
+      const resEl = document.getElementById('speechResult');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRec) {
+        // Friendly interactive simulation if browser does not support Web Speech Recognition
+        playTone('success');
+        resEl.innerHTML = `<span class="text-emerald-600">✨ Bagus sekali! Pengucapan "${expectedWord}" terdengar jelas! (+2 Bintang)</span>`;
+        addProgress(state.activeModule.id, 12, 2);
+        speakText(`Great pronunciation! ${expectedWord}`, 'en-US');
+        return;
+      }
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'en-US';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        resEl.innerHTML = `<span class="text-indigo-600 animate-pulse">🎙️ Mendengarkan suara kamu... Silakan ucapkan "${expectedWord}"</span>`;
+
+        rec.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          playTone('success');
+          resEl.innerHTML = `<span class="text-emerald-600">🎉 Kamu mengucapkan: "${transcript}" — Hebat! (+2 Bintang)</span>`;
+          addProgress(state.activeModule.id, 15, 2);
+          speakText('Wonderful! Keep going!', 'en-US');
+        };
+        rec.onerror = () => {
+          resEl.innerHTML = `<span class="text-amber-600">💡 Mikrofon tidak terdeteksi. Coba tekan tombol Dengar Contoh lalu tirukan ya!</span>`;
+        };
+        rec.start();
+      } catch (e) {
+        resEl.innerHTML = `<span class="text-amber-600">💡 Pastikan izin mikrofon aktif di browser kamu.</span>`;
+      }
+    }
+
+    function sendAiChatReply(enWord, idMeaning) {
+      playTone('pop');
+      state.aiChatLog.push({ sender: 'user', en: enWord, id: idMeaning });
+      const aiReplyEn = `Awesome, ${state.user.name}! "${enWord}" means "${idMeaning}". You are so smart!`;
+      const aiReplyId = `Keren, ${state.user.name}! "${enWord}" artinya "${idMeaning}". Kamu pintar sekali!`;
+      state.aiChatLog.push({ sender: 'ai', en: aiReplyEn, id: aiReplyId });
+
+      addProgress(state.activeModule.id, 8, 1);
+      speakText(aiReplyEn, 'en-US');
+      renderModeSpeak();
+
+      const box = document.getElementById('aiChatBox');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    /* =========================================================================
+       9. INITIALIZATION
+       ========================================================================= */
+    function applyDeveloperPhotos() {
+      const bindPhoto = (url, imgId, fallbackId) => {
+        const imgEl = document.getElementById(imgId);
+        const fallbackEl = document.getElementById(fallbackId);
+        if (!imgEl || !fallbackEl) return;
+
+        const cleanUrl = (url || '').trim();
+        if (!cleanUrl || cleanUrl === 'PASTE_LINK_FOTO_PROFIL_DISINI') {
+          imgEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+          return;
+        }
+
+        imgEl.onload = () => {
+          imgEl.classList.remove('hidden');
+          fallbackEl.classList.add('hidden');
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+        };
+        imgEl.src = cleanUrl;
+      };
+
+      bindPhoto(DEVELOPER_PHOTO_URL, 'devProfilePhoto', 'devProfileFallback');
+      bindPhoto(HEADER_LOGO_URL, 'headerBrandPhoto', 'headerBrandFallback');
+    }
+
+    function initApp() {
+      applyDeveloperPhotos();
+      loadSavedState();
+      initNaturalVoices();
+      renderAvatars();
+      startLiveClock();
+      if (state.user && state.user.name) {
+        showDashboard();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
